@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { ArrowRight, BarChart3, BellRing, Bot, BriefcaseBusiness, CheckCircle2, ChevronRight, Clock3, CreditCard, Download, Headphones, HeartPulse, HelpCircle, LayoutDashboard, LogOut, MailPlus, MapPin, MessageCircle, Pencil, QrCode, Search, ShieldCheck, Sparkles, Star, UploadCloud, UserRound, Users, WalletCards, Wrench, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BarChart3, BellRing, Bot, BriefcaseBusiness, CheckCircle2, ChevronRight, Clock3, CreditCard, Download, Headphones, HeartPulse, HelpCircle, LayoutDashboard, LogOut, MailPlus, MapPin, MessageCircle, Pencil, QrCode, Search, ShieldCheck, Sparkles, Star, UploadCloud, UserRound, Users, WalletCards, Wrench, X } from 'lucide-react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { api, API, errMsg } from './api';
 import { useAuth } from './auth';
@@ -350,7 +350,7 @@ function Admin() {
   };
   return (
     <div className="admin-shell">
-      <aside className="admin-sidebar"><Link to="/dashboard" className="admin-brand"><b>Sahulat</b></Link><nav>{[['Overview',LayoutDashboard],['Jobs',BriefcaseBusiness],['Providers',ShieldCheck],['People',Users],['Messages',MailPlus],['Reports',BarChart3]].map(([name,Icon]) => <button key={name} className={activeView === name ? 'active' : ''} onClick={() => setActiveView(name)}><Icon size={17} />{name}</button>)}</nav><div className="admin-sidebar-actions"><span className="admin-notification"><BellRing size={16} />{unread > 0 && <b>{unread}</b>}</span><Link to="/profile"><Pencil size={16} />Profile</Link><button onClick={logout}><LogOut size={16} />Logout</button></div></aside>
+      <aside className="admin-sidebar"><Link to="/dashboard" className="admin-brand"><img src="/sahulat-purple-logo.png" alt="Sahulat - One App Every Service" /></Link><Link to="/" className="admin-back-link"><ArrowLeft size={16} />Back to site</Link><nav>{[['Overview',LayoutDashboard],['Jobs',BriefcaseBusiness],['Providers',ShieldCheck],['People',Users],['Messages',MailPlus],['Reports',BarChart3]].map(([name,Icon]) => <button key={name} className={activeView === name ? 'active' : ''} onClick={() => setActiveView(name)}><Icon size={17} />{name}</button>)}</nav><div className="admin-sidebar-actions"><span className="admin-notification"><BellRing size={16} />{unread > 0 && <b>{unread}</b>}</span><Link to="/profile"><Pencil size={16} />Profile</Link><button onClick={logout}><LogOut size={16} />Logout</button></div></aside>
       <main className="admin-content">
       <header className="admin-page-heading"><div><span>Admin workspace</span><h1>{activeView === 'Overview' ? 'Marketplace overview' : activeView === 'Jobs' ? 'Job operations' : activeView === 'Providers' ? 'Provider verification' : activeView === 'People' ? 'Customers & providers' : activeView === 'Messages' ? 'Admin messages' : 'Marketplace reports'}</h1></div><button className="admin-export" onClick={exportCsv}><Download size={16} /> Export CSV</button></header>
       <div className="admin-image-strip"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1100&q=85" alt="Sahulat marketplace operations" /><div><span>Live marketplace</span><b>{list.length} recent bookings</b></div></div>

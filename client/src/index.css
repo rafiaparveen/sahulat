@@ -245,6 +245,7 @@ input:focus, select:focus { border-color: #91af9c !important; box-shadow: 0 0 0 
 
 @keyframes authIn { from { opacity: 0; transform: translateY(12px); } }
 @keyframes float { 50% { transform: translateY(-8px); } }
+.admin-back-link { height:40px;display:flex;align-items:center;gap:8px;margin-top:6px;padding:0 10px;border-radius:7px;color:#657269;text-decoration:none;font-size:12px;font-weight:700 }.admin-back-link:hover { background:#f1f5f2;color:var(--green) }
 
 @media (max-width: 980px) {
   .auth-page { grid-template-columns: 1fr 420px; }.auth-story { padding: 60px 38px 44px; }.auth-story h1 { font-size: 44px; }.help-layout { grid-template-columns: 1fr 320px; }.about-hero { grid-template-columns: 1fr 280px; }
