@@ -1,0 +1,576 @@
+{
+ "info": {
+  "name": "Sahulat API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:5000/api"
+  },
+  {
+   "key": "token",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Register customer",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/auth/register",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "auth",
+      "register"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\":\"Test\",\"email\":\"t@x.pk\",\"password\":\"{{seed_password}}\",\"role\":\"customer\"}"
+    }
+   }
+  },
+  {
+   "name": "Login",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/auth/login",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "auth",
+      "login"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\":\"customer@sahulat.pk\",\"password\":\"{{seed_password}}\"}"
+    }
+   }
+  },
+  {
+   "name": "Me",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/auth/me",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "auth",
+      "me"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Admin: pending providers",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/admin/providers?status=pending",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "admin",
+      "providers"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Admin: verify provider",
+   "request": {
+    "method": "PATCH",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/admin/providers/:id",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "admin",
+      "providers",
+      ":id"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"status\":\"verified\"}"
+    }
+   }
+  },
+  {
+   "name": "List bookings",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/bookings",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "bookings"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Get booking + history",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/bookings/:id",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "bookings",
+      ":id"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Update status",
+   "request": {
+    "method": "PATCH",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/bookings/:id/status",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "bookings",
+      ":id",
+      "status"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"status\":\"Accepted\"}"
+    }
+   }
+  },
+  {
+   "name": "Top up wallet",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/wallet/topup",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "wallet",
+      "topup"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"amount\":1000}"
+    }
+   }
+  },
+  {
+   "name": "Pay (header Idempotency-Key)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "my-key-1"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/bookings/:id/pay",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "bookings",
+      ":id",
+      "pay"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{}"
+    }
+   }
+  },
+  {
+   "name": "Notifications",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/notifications",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "notifications"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Mark all read",
+   "request": {
+    "method": "PATCH",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/notifications/read",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "notifications",
+      "read"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Admin stats",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/admin/stats",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "admin",
+      "stats"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Meta: services + areas",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/meta",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "meta"
+     ]
+    }
+   }
+  },
+  {
+   "name": "FAQ / policies",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/faq",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "faq"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Providers (filter)",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/providers?serviceId=S003&area=DHA",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "providers"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Provider free slots",
+   "request": {
+    "method": "GET",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/providers/:providerId/slots",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "providers",
+      ":providerId",
+      "slots"
+     ]
+    }
+   }
+  },
+  {
+   "name": "Create booking (with provider + slot)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/bookings",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "bookings"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"serviceId\":\"S003\",\"area\":\"DHA\",\"address\":\"House 12\",\"providerId\":\"<id>\",\"date\":\"2026-12-07\",\"slot\":\"09:00\"}"
+    }
+   }
+  },
+  {
+   "name": "Create booking (open, any provider)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/bookings",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "bookings"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"serviceId\":\"S003\",\"area\":\"DHA\",\"address\":\"House 12\",\"date\":\"2026-12-08\"}"
+    }
+   }
+  },
+  {
+   "name": "Review completed booking",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Authorization",
+      "value": "Bearer {{token}}"
+     },
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "url": {
+     "raw": "{{base}}/bookings/:id/review",
+     "host": [
+      "{{base}}"
+     ],
+     "path": [
+      "bookings",
+      ":id",
+      "review"
+     ]
+    },
+    "body": {
+     "mode": "raw",
+     "raw": "{\"rating\":5,\"comment\":\"Great work\"}"
+    }
+   }
+  }
+ ]
+}
