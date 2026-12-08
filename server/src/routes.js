@@ -28,7 +28,6 @@ const bad = (res, msg, code = 400) => res.status(code).json({ message: msg });
 const same = (a, b) => String(a) === String(b);
 const r = Router();
 
-/* ---------- 1. AUTH + RBAC ---------- */
 r.post('/auth/register', wrap(async (req, res) => {
   const { name, email, password, role: rl, inviteCode } = req.body;
   if (!name || !email || !password || password.length < 6) return bad(res, 'Name, email and password (6+ chars) required');
