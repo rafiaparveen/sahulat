@@ -7,5 +7,8 @@ api.interceptors.request.use((c) => {
   if (t) c.headers.Authorization = 'Bearer ' + t;
   return c;
 });
-export const connect = (token) => io(API, { auth: { token }, transports: ['websocket', 'polling'], reconnection: true, reconnectionAttempts: 10, reconnectionDelay: 500 });   // JWT-authenticated socket
+export const connect = (token) => {
+  const socketUrl = import.meta.env.VITE_SOCKET_URL || (import.meta.env.PROD ? '' : API);
+  return socketUrl ? io(socketUrl, { auth: { token }, transports: ['websocket', 'polling'], reconnection: true, reconnectionAttempts: 10, reconnectionDelay: 500 }) : null;
+};
 export const errMsg = (e) => e.response?.data?.message || e.message;

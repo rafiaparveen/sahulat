@@ -23,6 +23,7 @@ Set a unique `SEED_PASSWORD` of at least 12 characters in `server/.env` before r
 
 ## Public demo
 The public demo must use the separate `sahulat_demo` database, never the production database. Initialize its synthetic accounts and sample bookings with `npm --prefix server run seed:demo` after setting `MONGO_URI` to the isolated database. Demo login is enabled only in the dedicated demo deployment with `DEMO_MODE=true`.
+Vercel's serverless API uses REST polling for notifications; configure `VITE_SOCKET_URL` only when a persistent Socket.IO server is available.
 
 ## Architecture
 ```mermaid

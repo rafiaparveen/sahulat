@@ -44,17 +44,16 @@ export function AuthProvider({ children }) {
     setSocket(s);
     refreshNotifications();
     const timer = setInterval(() => refreshNotifications(true), 10000);
-    s.on('notification', (n) => {
-      if (!seenNotifications.current.has(n._id)) {
-        seenNotifications.current.add(n._id);
-        setNotes((p) => [n, ...p.filter((item) => item._id !== n._id)]);
-        setToast(n.text);
-      }
+    s?.on('notification', (n) => {
+      if (seenNotifications.current.has(n._id)) return;
+      seenNotifications.current.add(n._id);
+      setNotes((p) => [n, ...p.filter((item) => item._id !== n._id)]);
+      setToast(n.text);
     });
     return () => {
       active = false;
       clearInterval(timer);
-      s.close();
+      s?.close();
     };
   }, [user?._id]);
 
