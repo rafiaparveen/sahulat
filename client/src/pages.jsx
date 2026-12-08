@@ -73,11 +73,28 @@ export function AuthPage({ mode }) {
   const { register, handleSubmit, watch } = useForm({ defaultValues: { role: 'customer' } });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  if (user) return <Navigate to="/dashboard" />;
+  const demoMode = import.meta.env.VITE_DEMO_MODE === 'true';
+  const demoUrl = import.meta.env.VITE_DEMO_URL;
+  const demoRole = new URLSearchParams(window.location.search).get('demo');
   const submit = (d) => {
     setBusy(true); setErr('');
     api.post('/auth/' + mode, d).then((r) => { login(r.data.token, r.data.user); nav('/dashboard'); }).catch((e) => setErr(errMsg(e))).finally(() => setBusy(false));
   };
+  const demoLogin = (role) => {
+    if (!demoMode && !demoUrl) return;
+    if (!demoMode) {
+      window.location.assign(`${demoUrl.replace(/\/$/, '')}/login?demo=${role}`);
+      return;
+    }
+    setBusy(true); setErr('');
+    api.post('/auth/demo', { role }).then((r) => { login(r.data.token, r.data.user); nav('/dashboard'); }).catch((e) => setErr(errMsg(e))).finally(() => setBusy(false));
+  };
+  useEffect(() => {
+    if (mode !== 'login' || !demoMode || !['customer', 'provider', 'admin'].includes(demoRole)) return;
+    setBusy(true); setErr('');
+    api.post('/auth/demo', { role: demoRole }).then((r) => { login(r.data.token, r.data.user); nav('/dashboard'); }).catch((e) => setErr(errMsg(e))).finally(() => setBusy(false));
+  }, [demoMode, demoRole, mode]);
+  if (user) return <Navigate to="/dashboard" />;
   return (
     <div className="auth-page">
       <section className="auth-story">
@@ -106,6 +123,7 @@ export function AuthPage({ mode }) {
           )}
           {err && <p className="auth-error">{err}</p>}
           <button className="auth-submit" disabled={busy}>{busy ? 'Please wait...' : mode === 'login' ? 'Log in' : 'Create account'}<ArrowRight size={18} /></button>
+          {mode === 'login' && (demoMode || demoUrl) && <div className="demo-login-row"><span>Quick demo login</span><button type="button" onClick={() => demoLogin('customer')} disabled={busy}>Customer</button><button type="button" onClick={() => demoLogin('provider')} disabled={busy}>Provider</button><button type="button" onClick={() => demoLogin('admin')} disabled={busy}>Admin</button></div>}
           <p className="auth-switch">{mode === 'login' ? 'New to Sahulat?' : 'Already have an account?'} <Link to={mode === 'login' ? '/register' : '/login'}>{mode === 'login' ? 'Create account' : 'Log in'}</Link></p>
         </form>
       </section>

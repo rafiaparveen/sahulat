@@ -21,6 +21,9 @@ Booking price = middle of the service's catalogue range (estimate set by the ser
 | Provider (pending application) | pending@sahulat.pk |
 Set a unique `SEED_PASSWORD` of at least 12 characters in `server/.env` before running the seed command; it will be used for seeded accounts. Admin sign-up needs the `ADMIN_INVITE` environment variable set in the server environment. Keep both values private and do not commit them.
 
+## Public demo
+The public demo must use the separate `sahulat_demo` database, never the production database. Initialize its synthetic accounts and sample bookings with `npm --prefix server run seed:demo` after setting `MONGO_URI` to the isolated database. Demo login is enabled only in the dedicated demo deployment with `DEMO_MODE=true`.
+
 ## Architecture
 ```mermaid
 flowchart LR
